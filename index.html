@@ -1,0 +1,73 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>美容室 QR読み取り</title>
+  <script src="https://unpkg.com/html5-qrcode"></script>
+  <style>
+    body {
+      font-family: sans-serif;
+      padding: 20px;
+      text-align: center;
+    }
+    #reader {
+      width: 100%;
+      max-width: 400px;
+      margin: 20px auto;
+    }
+    #result {
+      word-break: break-all;
+      margin: 20px 0;
+      font-size: 18px;
+    }
+    button {
+      padding: 12px 20px;
+      font-size: 16px;
+      margin: 8px;
+    }
+  </style>
+</head>
+<body>
+  <h2>美容室 会員QR読み取り</h2>
+  <div id="reader"></div>
+  <p id="result">QRコードを読み取ってください</p>
+  <button id="copyButton" onclick="copyToken()" disabled>番号をコピー</button>
+
+  <script>
+    let scanner = null;
+    let scannedToken = "";
+
+    function startScanner() {
+      scanner = new Html5Qrcode("reader");
+
+      scanner.start(
+        { facingMode: "environment" },
+        { fps: 10, qrbox: 230 },
+        function(decodedText) {
+          scannedToken = decodedText.trim();
+          document.getElementById("result").textContent =
+            "読み取り成功：" + scannedToken;
+          document.getElementById("copyButton").disabled = false;
+
+          scanner.stop();
+        },
+        function(error) {}
+      ).catch(function(error) {
+        alert("カメラを起動できません：" + error);
+      });
+    }
+
+    function copyToken() {
+      navigator.clipboard.writeText(scannedToken).then(function() {
+        alert("番号をコピーしました！");
+      }).catch(function() {
+        alert("コピーできませんでした。番号を長押ししてコピーしてください。");
+      });
+    }
+
+    startScanner();
+  </script>
+</body>
+</html>
