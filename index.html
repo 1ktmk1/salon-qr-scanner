@@ -51,7 +51,9 @@
             "読み取り成功：" + scannedToken;
           document.getElementById("copyButton").disabled = false;
 
-          scanner.stop();
+          scanner.stop().then(function() {
+  window.location.href = "https://script.google.com/macros/s/AKfycbwLu2T7PH_59_KhgRkHyPcNEJqC26dhDDUiVCXnvVrm-fokpORf0SLTl58GjBT6SpEvxg/exec?token=" + encodeURIComponent(scannedToken);
+});
         },
         function(error) {}
       ).catch(function(error) {
